@@ -10,11 +10,9 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ index, title, className, children }: SectionHeaderProps) {
   return (
-    <header className={cn('mb-12 sm:mb-16', className)}>
-      <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">{index}</p>
-      <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-        {title}
-      </h2>
+    <header className={cn('mb-10 sm:mb-14', className)}>
+      <p className="eyebrow mb-3 text-accent">{index}</p>
+      <h2 className="type-h2 text-ink">{title}</h2>
       {children}
     </header>
   )

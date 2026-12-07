@@ -48,7 +48,7 @@ const BUDGET = {
 // link and back-to-top targets. Case study pages link to them as "/#work", so a renamed section
 // would leave links on other pages that land at the top of the home page without a word.
 const SECTION_IDS = [
-  'main', 'top', 'work', 'services', 'about', 'experience', 'skills', 'education', 'contact',
+  'main', 'top', 'work', 'services', 'experience', 'skills', 'education', 'contact',
 ]
 
 // How much a visitor is asked to read, in words they can see inside <main>. On 2026-10-06 the
@@ -57,10 +57,27 @@ const SECTION_IDS = [
 // to 36, and the questions section was removed. These limits keep it that way. A new section or
 // a longer case study is a decision, so raise the number in the same pull request instead of
 // letting the pages grow back quietly.
+//
+// On 2026-12-07 the pages traded paragraphs for pictures (branch design/visual-proof-one-typeface).
+// The home page kept about the same number of words, 1,244, because the labels under the diagrams,
+// the status of every project and the proof in Experience are words too, while the About section
+// and the intro sentences went. The longest case study fell to 997, so its limit came down.
 const READING = {
-  homeWords: 1_400, // the home page, measured 1,249
-  caseStudyWords: 1_250, // any one case study, the longest today is UnTangler with 1,113
-  blockWords: 45, // one paragraph, list item or table cell on any page, longest today 36
+  homeWords: 1_400, // the home page, measured 1,244
+  caseStudyWords: 1_150, // any one case study, the longest today is UnTangler with 997
+  blockWords: 45, // one paragraph, list item or table cell on any page, longest today 42
+}
+
+// The look the site settled on in December 2026: one typeface for everything, a picture on every
+// project, and no block of text said twice on the same page. A second typeface, a project card
+// without its picture or a sentence copied into two sections is a decision for the owner to see,
+// so change these in the same pull request.
+const DESIGN = {
+  // next/font writes the face and a metric-matched fallback built from a local system font.
+  fontFamilies: ['IBM Plex Sans', 'IBM Plex Sans Fallback'],
+  // A paragraph, list item or label this long or longer may appear only once on a page. Shorter
+  // ones repeat on purpose: "Discuss your project", "Live demo", "Open".
+  repeatWords: 6,
 }
 
 const REQUIRED_FILES = [
@@ -628,6 +645,46 @@ check('Size', 'no single published file is oversized', () => {
   const limit = (f) => (f.rel.toLowerCase().endsWith('.pdf') ? BUDGET.pdf : BUDGET.anyFile)
   const big = files.filter((f) => !f.rel.endsWith('.js') && f.size > limit(f)).map((f) => `${f.rel} (${kb(f.size)}, limit ${kb(limit(f))})`)
   return expect(big.length === 0, `too large: ${big.join(', ')}`)
+})
+
+check('Design', 'one typeface: every web font is IBM Plex Sans', () => {
+  const families = new Set()
+  for (const css of files.filter((f) => f.rel.endsWith('.css'))) {
+    for (const m of readFileSync(css.full, 'utf8').matchAll(/@font-face\s*{[^}]*?font-family:\s*(['"]?)([^;'"}]+)\1/g)) families.add(m[2].trim())
+  }
+  if (!families.size) return fail('found no @font-face in the stylesheets')
+  const other = [...families].filter((name) => !DESIGN.fontFamilies.includes(name))
+  return expect(other.length === 0, `another typeface is loaded: ${other.join(', ')}`, [...families].join(', '))
+})
+check('Design', 'every project card on the home page shows a picture', () => {
+  const cards = [...homeMarkup.matchAll(/<article\b[^>]*\sdata-project="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+  if (!cards.length) return fail('found no project cards (data-project) on the home page')
+  const bare = cards.filter((m) => !/\sdata-visual="(?:image|diagram)"/.test(m[2])).map((m) => m[1])
+  return expect(bare.length === 0, `no screenshot or diagram on: ${bare.join(', ')}`, `${cards.length} cards`)
+})
+check('Design', 'every image has a width and a height, so nothing jumps while it loads', () => {
+  const missing = []
+  let count = 0
+  for (const [rel, html] of pages) {
+    for (const img of tagsOf(withoutScripts(html), 'img')) {
+      count++
+      if (!(Number(img.attr.width) > 0 && Number(img.attr.height) > 0)) missing.push(`${img.attr.src} (${rel})`)
+    }
+  }
+  return expect(missing.length === 0, `no width or height on: ${missing.join(', ')}`, `${count} images`)
+})
+check('Design', 'no paragraph or list item is said twice on the same page', () => {
+  const repeated = []
+  for (const [rel, html] of [['index.html', home], ...projectPages]) {
+    const seen = new Map()
+    for (const m of seenMain(html).matchAll(BLOCK)) {
+      const text = decode(m[2].replace(/<[^>]*>/g, ' ')).trim().replace(/\s+/g, ' ')
+      if ((text.match(/\S+/g) ?? []).length < DESIGN.repeatWords) continue
+      seen.set(text, (seen.get(text) ?? 0) + 1)
+    }
+    for (const [text, count] of seen) if (count > 1) repeated.push(`${rel}: "${text.slice(0, 50)}" ${count} times`)
+  }
+  return expect(repeated.length === 0, `said more than once: ${repeated.join('; ')}`)
 })
 
 check('Reading', 'the home page stays within its word budget', () => {

@@ -101,7 +101,7 @@ export function TypedLine({ prefix, phrases }: TypedLineProps) {
   }
 
   return (
-    <div ref={root} className="font-display text-2xl leading-snug text-ink sm:text-3xl">
+    <div ref={root} className="type-lead text-ink">
       <p className="typed-full">
         {prefix} {sentence(phrases)}.
       </p>
@@ -113,11 +113,11 @@ export function TypedLine({ prefix, phrases }: TypedLineProps) {
               the longest one and the page below never moves while the text changes. */}
           <span className="grid">
             {phrases.map((phrase) => (
-              <span key={phrase} className="invisible col-start-1 row-start-1 italic">
+              <span key={phrase} className="invisible col-start-1 row-start-1 font-semibold">
                 {phrase}
               </span>
             ))}
-            <span className="col-start-1 row-start-1 italic">
+            <span className="col-start-1 row-start-1 font-semibold">
               {phrases[frame.phrase].slice(0, frame.chars)}
               <span className={paused ? 'typed-caret typed-caret-still' : 'typed-caret'} />
             </span>

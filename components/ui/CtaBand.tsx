@@ -8,14 +8,13 @@ interface CtaBandProps {
   href?: string
 }
 
-// The one invitation the site repeats: after the services, and at the end of every case study.
+// The one invitation the site repeats, always with the same plain terms beside the same button:
+// after the services, under the project list and at the end of every case study.
 export function CtaBand({ heading, body, href = CONTACT_CTA.href }: CtaBandProps) {
   return (
-    <div className="grid items-center gap-x-12 gap-y-6 border-y border-ink py-10 md:grid-cols-12">
-      <p className="font-display text-3xl leading-tight tracking-tight text-ink md:col-span-4">
-        {heading}
-      </p>
-      <p className="text-lg leading-8 text-muted md:col-span-5">{body}</p>
+    <div className="grid items-center gap-x-12 gap-y-5 border-y border-ink py-10 md:grid-cols-12">
+      <p className="type-h3 text-ink md:col-span-4">{heading}</p>
+      <p className="text-muted md:col-span-5">{body}</p>
       <div className="md:col-span-3 md:text-right">
         <a
           href={href}

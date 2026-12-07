@@ -35,10 +35,13 @@
   --danger: #ff6b6b;
 }
 
+/*
+  One typeface: IBM Plex Sans, the only font the site downloads. Monospace is left to the
+  system and kept for literal code only.
+*/
 @theme inline {
-  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Code", monospace;
+  --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
 
   --color-paper: var(--paper);
   --color-raised: var(--raised);
@@ -49,6 +52,55 @@
   --color-accent-ink: var(--accent-ink);
   --color-ok: var(--ok);
   --color-danger: var(--danger);
+}
+
+/*
+  Type scale. Every kind of text has one style, so the same thing always looks the same:
+  type-display  the name in the hero          type-h1   a page title
+  type-h2       a section title               type-h3   a card or item title
+  type-lead     a summary under a title       eyebrow   a small label above or beside text
+  Body text is the default 16px, links and buttons text-sm font-medium.
+*/
+@utility type-display {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+@utility type-h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+@utility type-h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@utility type-h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+@utility type-lead {
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 html {
