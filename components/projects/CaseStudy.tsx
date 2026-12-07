@@ -8,7 +8,7 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 import { ProjectLinks } from '@/components/ui/ProjectLinks'
 import { ShareBar } from '@/components/ui/ShareBar'
 import { PROJECT_CTA_BODY } from '@/lib/constants'
-import { PROJECTS, projectPath } from '@/lib/projects'
+import { PROJECTS, isPortrait, projectPath } from '@/lib/projects'
 import type { Project } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -136,7 +136,32 @@ export function CaseStudy({ project }: { project: Project }) {
             ))}
           </ul>
 
-          {project.image ? (
+          {project.image && isPortrait(project.image) ? (
+            // A phone screenshot keeps a phone's width, beside the diagram from a tablet up and
+            // above it on a phone, so it is shown whole without filling a desktop screen.
+            <div className="mt-10 grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] lg:gap-8">
+              <figure className="mx-auto w-full max-w-60 md:mx-0 md:w-52 md:max-w-none lg:w-64">
+                <div className="border border-rule bg-raised p-2">
+                  <Image
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={project.image.width}
+                    height={project.image.height}
+                    sizes="(max-width: 768px) 240px, 256px"
+                    priority
+                    className="h-auto w-full rounded-sm"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm text-muted">{project.image.caption}</figcaption>
+              </figure>
+              {project.flow && (
+                <figure className="flex flex-col justify-center border border-rule bg-raised px-3 py-8 sm:px-8 sm:py-12">
+                  <figcaption className="eyebrow mb-8 text-center text-muted">How it works</figcaption>
+                  <FlowStrip steps={project.flow} size="lg" title="How it works" />
+                </figure>
+              )}
+            </div>
+          ) : project.image ? (
             <figure className="mt-10">
               <div className="border border-rule bg-raised p-2">
                 <Image

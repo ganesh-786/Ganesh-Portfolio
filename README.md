@@ -28,9 +28,9 @@ the projects where it is already done), Experience, Skills, Education with click
 certificates, and a contact form with the terms on every project beside it (reply time,
 a call, price model, hours and updates).
 
-Every project shows a picture first: a screenshot of the running demo, or a diagram of
-how it works drawn from the steps in `lib/projects.ts`. A step that teammates built has
-a dashed outline. Where the commit count has a source, a bar shows my share of it. The
+Every project shows a picture first: a screenshot of the running app or demo, or a diagram
+of how it works drawn from the steps in `lib/projects.ts`. A phone screenshot is shown
+whole, beside those steps, never cropped. A step that teammates built has a dashed outline. Where the commit count has a source, a bar shows my share of it. The
 current role in Experience shows what I built and its figures, taken from the case
 study, and the fellowship lists the projects built in it.
 

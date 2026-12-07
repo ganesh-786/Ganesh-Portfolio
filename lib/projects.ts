@@ -1,4 +1,4 @@
-import type { Project } from './types'
+import type { Project, ProjectImage } from './types'
 
 // Every project has its own page at /projects/<slug>. The page is built from this file, so a
 // case study only says what a source backs up: the repository and its commit history, a
@@ -9,8 +9,9 @@ import type { Project } from './types'
 // Keep it short. A reader scans a case study: one or two sentences per paragraph, and a list
 // wherever the text is a list. scripts/verify-build.mjs fails the build on a long paragraph.
 //
-// Pictures are genuine or they are not there: a screenshot of the running demo with the date it
+// Pictures are genuine or they are not there: a screenshot of the running app or demo with the date it
 // was taken, or a diagram drawn from the flow steps. A step a teammate built says so (`team`).
+// A phone screenshot (taller than wide) is shown whole, never cropped to its top strip.
 //
 // Order matters: featured projects lead the home page in this order, the rest follow.
 
@@ -213,6 +214,13 @@ export const PROJECTS: Project[] = [
       'GitHub Actions',
       'Vitest',
     ],
+    image: {
+      src: '/images/projects/untangler.webp',
+      alt: 'The UnTangler home screen: a greeting and the date, a large microphone button labelled “Tap to talk” between Help and Type, a View my calendar card, an empty To plan list, and shortcuts to account settings, goals, refresh and next week.',
+      width: 703,
+      height: 1196,
+      caption: 'The home screen, captured on 7 December 2026.',
+    },
   },
   {
     slug: 'shopify-support-agent',
@@ -819,6 +827,8 @@ export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured)
 export const OTHER_PROJECTS = PROJECTS.filter((project) => !project.featured)
 
 export const projectPath = (slug: string) => `/projects/${slug}`
+
+export const isPortrait = (image: ProjectImage) => image.height > image.width
 
 export function getProject(slug: string) {
   return PROJECTS.find((project) => project.slug === slug)

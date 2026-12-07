@@ -1,10 +1,11 @@
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { FlowStrip } from '@/components/projects/Flow'
+import { Icon } from '@/components/ui/Icon'
 import { ProjectLinks } from '@/components/ui/ProjectLinks'
 import { ShareBar } from '@/components/ui/ShareBar'
-import { projectPath } from '@/lib/projects'
-import type { Project } from '@/lib/types'
+import { isPortrait, projectPath } from '@/lib/projects'
+import type { FlowStep, Project, ProjectImage } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 // A demo you can open today, or a product in use, gets the green dot. Everything else (code
@@ -22,6 +23,56 @@ export function StatusLine({ status, className }: { status: string; className?: 
   )
 }
 
+// A phone screenshot is taller than the frame. Cropped to the frame it would show only its top
+// strip, so it stands at the frame's full height instead, with the project's steps beside it while
+// they fit (four at most). Sizes follow the frame's own width, so it reads the same in a phone-wide
+// card and in a three-column tile.
+function ScreenWithSteps({ image, steps }: { image: ProjectImage; steps?: FlowStep[] }) {
+  return (
+    // Pinned to the frame's inside edges: WebKit sizes a full-height child of an aspect-ratio box
+    // to the box's outer height, one border too tall.
+    <div className="absolute inset-0 flex items-center justify-center gap-4 p-3 @sm:gap-6 @sm:p-5">
+      <span
+        className="block h-full shrink-0 overflow-hidden rounded-md border border-ink/15"
+        style={{ aspectRatio: `${image.width} / ${image.height}` }}
+      >
+        <Image
+          src={image.src}
+          alt=""
+          width={image.width}
+          height={image.height}
+          sizes="(max-width: 768px) 40vw, 160px"
+          className="h-full w-full object-cover"
+        />
+      </span>
+      {steps && (
+        <div aria-hidden="true" className="min-w-0 max-w-[15rem] flex-1">
+          <ol className="relative flex flex-col gap-2.5 @sm:gap-4">
+            {/* The line joins the icons, from the middle of the first to the middle of the last. */}
+            <span className="absolute bottom-3.5 left-3.5 top-3.5 w-px bg-ink/25 @sm:bottom-[1.125rem] @sm:left-[1.125rem] @sm:top-[1.125rem]" />
+            {steps.map((step) => (
+              <li key={step.label} className="relative flex items-center gap-2.5 @sm:gap-3">
+                <span
+                  className={cn(
+                    'flex h-7 w-7 shrink-0 items-center justify-center rounded-md border bg-paper @sm:h-9 @sm:w-9',
+                    step.team ? 'border-dashed border-ink/35 text-muted' : 'border-ink/25 text-accent',
+                  )}
+                >
+                  <Icon name={step.icon} size={16} />
+                </span>
+                <span className={cn('text-xs leading-tight @sm:text-sm', step.team ? 'text-muted' : 'text-ink')}>
+                  {step.label}
+                </span>
+              </li>
+            ))}
+          </ol>
+          {steps.some((step) => step.team) && <p className="mt-3 text-xs text-muted">Dashed: built by teammates</p>}
+        </div>
+      )}
+    </div>
+  )
+}
+
 // The project's picture in a fixed 16:10 frame: the screenshot of the running demo, or the
 // diagram of how it works when there is no screenshot. In a card the picture sits next to the
 // project's own words, so it is decoration there (empty alt, hidden diagram).
@@ -34,24 +85,27 @@ export function ProjectVisual({
   size?: 'sm' | 'md'
   className?: string
 }) {
-  if (!project.image && !project.flow) return null
+  const { image, flow } = project
+  if (!image && !flow) return null
   return (
     <div
-      data-visual={project.image ? 'image' : 'diagram'}
-      className={cn('relative aspect-[16/10] overflow-hidden border border-rule bg-raised', className)}
+      data-visual={image ? 'image' : 'diagram'}
+      className={cn('@container relative aspect-[16/10] overflow-hidden border border-rule bg-raised', className)}
     >
-      {project.image ? (
+      {image && isPortrait(image) ? (
+        <ScreenWithSteps image={image} steps={flow && flow.length <= 4 ? flow : undefined} />
+      ) : image ? (
         <Image
-          src={project.image.src}
+          src={image.src}
           alt=""
-          width={project.image.width}
-          height={project.image.height}
+          width={image.width}
+          height={image.height}
           sizes="(max-width: 768px) 100vw, 480px"
           className="h-full w-full object-cover object-top"
         />
       ) : (
         <div className="flex h-full items-center px-3 sm:px-5">
-          <FlowStrip steps={project.flow!} size={size} />
+          <FlowStrip steps={flow!} size={size} />
         </div>
       )}
     </div>
