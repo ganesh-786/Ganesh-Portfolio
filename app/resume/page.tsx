@@ -37,11 +37,11 @@ export default function Resume() {
     <main id="main" className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-5 py-24 sm:px-8">
       {cv && <meta httpEquiv="refresh" content={`0; url=${cv.href}`} />}
 
-      <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">{HERO_DATA.name}</p>
-      <h1 className="font-display text-5xl leading-[1.05] tracking-tight text-ink sm:text-7xl">
+      <p className="eyebrow mb-4 text-accent">{HERO_DATA.name}</p>
+      <h1 className="type-h1 text-ink">
         {cv ? 'Opening the resume' : 'The resume is not online right now'}
       </h1>
-      <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
+      <p className="type-lead mt-6 max-w-lg text-muted">
         {cv
           ? 'It should open on its own. If it does not, open it here or download a copy.'
           : 'Send a message and I will email it to you directly.'}

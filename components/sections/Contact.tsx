@@ -1,5 +1,6 @@
 import { ArrowUpRight, Send } from 'lucide-react'
 import { ContactForm } from '@/components/sections/ContactForm'
+import { Icon } from '@/components/ui/Icon'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SectionWrapper } from '@/components/ui/SectionWrapper'
 import { CONTACT_DATA } from '@/lib/constants'
@@ -9,23 +10,26 @@ export function Contact() {
     <SectionWrapper id="contact">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <SectionHeader index="07" title={CONTACT_DATA.heading} className="mb-8 sm:mb-8">
-            <p className="mt-6 text-lg leading-8 text-muted">{CONTACT_DATA.description}</p>
+          <SectionHeader index="06" title={CONTACT_DATA.heading} className="mb-8 sm:mb-8">
+            <p className="mt-5 text-muted">{CONTACT_DATA.description}</p>
           </SectionHeader>
 
-          <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            What happens next
-          </h3>
-          <ol className="mb-10 border-t border-ink">
-            {CONTACT_DATA.next.map((step, i) => (
-              <li key={step} className="flex gap-4 border-b border-rule py-3.5">
-                <span aria-hidden="true" className="pt-1 font-mono text-xs text-muted">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="text-base leading-7 text-ink">{step}</span>
-              </li>
+          {/* The terms of every project, beside the form where the decision to write is made. */}
+          <h3 className="eyebrow mb-3 text-accent">What you can count on</h3>
+          <dl className="mb-10 border-t border-ink">
+            {CONTACT_DATA.terms.map((term) => (
+              <div
+                key={term.label}
+                className="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-3 border-b border-rule py-3"
+              >
+                <dt className="eyebrow relative pl-8 text-muted">
+                  <Icon name={term.icon} size={17} className="absolute left-0 top-1/2 -translate-y-1/2" />
+                  {term.label}
+                </dt>
+                <dd className="text-ink">{term.value}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
 
           <ul className="border-t border-ink">
             {CONTACT_DATA.socials.map((social) => {
@@ -36,19 +40,18 @@ export function Contact() {
                     href={social.url}
                     target={isMail ? undefined : '_blank'}
                     rel={isMail ? undefined : 'noopener noreferrer'}
-                    className="group flex flex-col gap-1 py-4 transition-colors hover:text-accent sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                    className="group flex items-center gap-3 py-3.5 transition-colors"
                   >
-                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
-                      {social.name}
-                    </span>
-                    <span className="flex min-w-0 items-center gap-1 break-words text-base text-ink group-hover:text-accent">
+                    <Icon name={social.icon} size={18} className="shrink-0 text-muted group-hover:text-accent" />
+                    <span className="min-w-0 break-words text-ink group-hover:text-accent">
                       {isMail ? CONTACT_DATA.email : (social.handle ?? social.url)}
-                      <ArrowUpRight
-                        size={15}
-                        aria-hidden="true"
-                        className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
                     </span>
+                    <ArrowUpRight
+                      size={15}
+                      aria-hidden="true"
+                      className="ml-auto shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                    />
+                    {!isMail && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                 </li>
               )

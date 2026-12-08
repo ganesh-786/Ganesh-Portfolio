@@ -1,3 +1,5 @@
+import type { IconName } from '@/components/ui/Icon'
+
 export interface ProjectDecision {
   title: string
   body: string
@@ -9,6 +11,25 @@ export interface ProjectEvidence {
   label: string
   detail: string
   href?: string
+  icon: IconName
+}
+
+// One step of how a project works, drawn as a diagram (components/projects/Flow.tsx). The label
+// is the few words under the icon, the text is the sentence a reader gets in the step list.
+// `team` marks a step that teammates built, so the diagram never shows their work as mine.
+export interface FlowStep {
+  icon: IconName
+  label: string
+  text: string
+  team?: boolean
+}
+
+// My share of a repository's commits, only where the count has a source the reader can open
+// (a commit history link in the evidence) or is my own record, with the period it covers.
+export interface CommitShare {
+  mine: number
+  total: number
+  note: string
 }
 
 export interface ProjectImage {
@@ -19,7 +40,7 @@ export interface ProjectImage {
   caption: string
 }
 
-export interface Project {
+interface ProjectBase {
   slug: string
   title: string
   category: string
@@ -34,8 +55,8 @@ export interface Project {
   // What the result had to do, as a short list. Shown under the problem.
   needs?: string[]
   solution: string[]
-  flow?: string[]
-  myPart: string[]
+  flow?: FlowStep[]
+  commits?: CommitShare
   teamPart?: string
   decisions?: ProjectDecision[]
   outcome: string[]
@@ -44,11 +65,15 @@ export interface Project {
   githubUrl?: string
   liveUrl?: string
   image?: ProjectImage
-  highlights?: CaseStudyHighlight[]
   figures?: CaseStudyFigure[]
   figuresNote?: string
   practices?: CaseStudyPractice[]
 }
+
+// "My part" is either a short list or, for a project with a lot of my own work, a grid of
+// detail cards. Never both: the cards would only repeat the list.
+export type Project = ProjectBase &
+  ({ myPart: string[]; highlights?: never } | { highlights: CaseStudyHighlight[]; myPart?: never })
 
 export interface ServiceProof {
   label: string
@@ -56,6 +81,7 @@ export interface ServiceProof {
 }
 
 export interface ServiceItem {
+  icon: IconName
   title: string
   description: string
   includes: string[]
@@ -63,6 +89,7 @@ export interface ServiceItem {
 }
 
 export interface TermItem {
+  icon: IconName
   label: string
   value: string
 }
@@ -79,7 +106,7 @@ export interface SkillCategory {
 export interface SocialLink {
   name: string
   url: string
-  icon: string
+  icon: IconName
   handle?: string
 }
 
@@ -88,17 +115,19 @@ export interface NavItem {
   href: string
 }
 
-export interface Highlight {
-  label: string
-  value: string
-}
-
 export interface ExperienceItem {
   role: string
   company: string
   period: string
   bullets: string[]
-  link?: { label: string; href: string }
+  // Proof drawn from lib/projects.ts, so a number is written in one place only. `showcase` puts a
+  // project's capabilities, commit share and headline figures on the row, `projects` lists the
+  // projects built in that role.
+  showcase?: string
+  projects?: string[]
+  // A public link a reader can open to check the role's work, such as pull requests in a public
+  // repository, with a label that states what it shows.
+  proof?: { label: string; href: string }
 }
 
 export interface EducationItem {
@@ -112,6 +141,7 @@ export interface EducationItem {
 }
 
 export interface CaseStudyHighlight {
+  icon: IconName
   label: string
   title: string
   points: string[]
@@ -120,9 +150,19 @@ export interface CaseStudyHighlight {
 export interface CaseStudyFigure {
   value: string
   label: string
+  // Shown on the Experience row of the role it belongs to, as well as in the case study.
+  headline?: boolean
 }
 
 export interface CaseStudyPractice {
+  icon: IconName
   title: string
   body: string
+}
+
+export interface HeroFact {
+  icon: IconName
+  label: string
+  value: string
+  href?: string
 }

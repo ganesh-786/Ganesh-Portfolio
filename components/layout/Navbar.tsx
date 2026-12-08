@@ -103,7 +103,7 @@ export function Navbar() {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: scrollBehavior() })
             }}
-            className="inline-flex min-h-11 min-w-11 items-center font-display text-xl tracking-tight text-ink"
+            className="inline-flex min-h-11 min-w-11 items-center text-lg font-semibold tracking-tight text-ink"
           >
             <span className={cn(showName && 'sm:hidden')}>GC</span>
             {showName && <span className="hidden sm:inline">{HERO_DATA.name}</span>}
@@ -175,7 +175,7 @@ export function Navbar() {
                   href={to(item.href)}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    'block w-full py-4 text-left font-display text-2xl tracking-tight',
+                    'type-h3 block w-full py-4 text-left',
                     current === item.href ? 'text-accent' : 'text-ink',
                   )}
                 >

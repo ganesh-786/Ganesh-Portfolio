@@ -15,7 +15,7 @@ gives clients and recruiters a direct way to get in touch.
 | **Framework** | Next.js 16 (App Router), React 19, TypeScript (strict)         |
 | **Rendering** | Static export (`output: 'export'`), no server at runtime       |
 | **Styling**   | Tailwind CSS 4 with a small set of semantic colour tokens      |
-| **Type**      | Newsreader, IBM Plex Sans and IBM Plex Mono via `next/font`    |
+| **Type**      | IBM Plex Sans via `next/font`, one typeface for everything     |
 | **Icons**     | Lucide React                                                   |
 | **Theming**   | next-themes, follows the visitor's system setting by default   |
 | **Forms**     | Web3Forms (client side, no backend of my own)                  |
@@ -23,9 +23,17 @@ gives clients and recruiters a direct way to get in touch.
 ## What is on the site
 
 The home page runs in the order a client reads it: a hero with an at-a-glance fact
-sheet, Selected work, What you get when we work together (four kinds of work, then the
-terms on every project: reply time, price model, hours and updates), then About,
-Experience, Skills, Education with clickable certificates, and a contact form.
+sheet, Selected work, What you get when we work together (four kinds of work, each with
+the projects where it is already done), Experience, Skills, Education with clickable
+certificates, and a contact form with the terms on every project beside it (reply time,
+a call, price model, hours and updates).
+
+Every project shows a picture first: a screenshot of the running app or demo, or a diagram
+of how it works drawn from the steps in `lib/projects.ts`. A phone screenshot is shown
+whole, beside those steps, never cropped. A step that teammates built has a dashed outline. Where the commit count has a source, a bar shows my share of it. In
+Experience, the Looma role links my pull requests in the team's public repository, the
+Compass role shows what I built in UnTangler and its figures, taken from the case study,
+and the fellowship lists the projects built in it.
 
 Every project has its own case study at `/projects/<name>`, and `/projects` lists them
 all. Each case study has the same parts in the same order: the problem, what was built,
@@ -37,7 +45,9 @@ estimate or something is private.
 The pages are written to be scanned: short paragraphs, and a list wherever the text is a
 list. The build check holds that line with a word budget for the home page and for a case
 study, and a limit on the length of any one paragraph (`READING` in
-`scripts/verify-build.mjs`).
+`scripts/verify-build.mjs`). It also holds the look (`DESIGN`): one typeface, a picture
+on every project card, a width and height on every image, and no paragraph or list item
+said twice on the same page.
 
 The CV (`public/Ganesh_Chaudhary_Resume2026Oct.pdf`) opens in the browser's own PDF
 viewer in a new tab instead of downloading. The address to share is
@@ -82,8 +92,8 @@ app/                # Routes, layout, metadata (sitemap, robots, manifest, icons
 components/
   layout/            # Navbar, Footer
   sections/          # One file per section of the home page
-  projects/          # The case study page
-  ui/                # Section wrapper and header, typed line, call to action, theme provider
+  projects/          # The case study page, project cards, the flow diagram
+  ui/                # Section wrapper and header, typed line, call to action, icons, share bar, theme provider
 lib/                 # Typed content, shared types, utilities
 public/              # Static assets
 ```

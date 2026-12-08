@@ -1,28 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google'
+import { IBM_Plex_Sans } from 'next/font/google'
 import { ThemeProvider } from '@/components/ui/ThemeProvider'
 import './globals.css'
 
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  display: 'swap',
-  variable: '--font-newsreader',
-})
-
+// The only typeface. Headings, body and labels are this family in three weights.
 const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-plex-sans',
-})
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-plex-mono',
 })
 
 export const viewport: Viewport = {
@@ -109,10 +95,10 @@ const jsonLd = {
   '@type': 'Person',
   name: 'Ganesh Chaudhary',
   alternateName: 'Ganesh Tharu',
-  jobTitle: 'Full Stack Developer',
+  jobTitle: 'Software AI Engineer',
   worksFor: {
     '@type': 'Organization',
-    name: 'Compass Decisions Science LLC',
+    name: 'Looma Education',
   },
   url: 'https://ganeshtharu.com.np',
   sameAs: [
@@ -156,7 +142,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={plexSans.variable}>
       <head>
         {process.env.NODE_ENV === 'production' && (
           <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />

@@ -26,11 +26,11 @@ export default function NotFound() {
 else if (${withSlash}.indexOf(location.pathname) !== -1) location.replace(location.pathname.slice(0, -1) + location.search + location.hash)`,
         }}
       />
-      <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">404</p>
-      <h1 className="font-display text-5xl leading-[1.05] tracking-tight text-ink sm:text-7xl">
+      <p className="eyebrow mb-4 text-accent">404</p>
+      <h1 className="type-h1 text-ink">
         This page does not exist
       </h1>
-      <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
+      <p className="type-lead mt-6 max-w-lg text-muted">
         The link may be old or mistyped. The portfolio and everything on it is one click away.
       </p>
       <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">

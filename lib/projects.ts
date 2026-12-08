@@ -1,4 +1,4 @@
-import type { Project } from './types'
+import type { Project, ProjectImage } from './types'
 
 // Every project has its own page at /projects/<slug>. The page is built from this file, so a
 // case study only says what a source backs up: the repository and its commit history, a
@@ -9,6 +9,10 @@ import type { Project } from './types'
 // Keep it short. A reader scans a case study: one or two sentences per paragraph, and a list
 // wherever the text is a list. scripts/verify-build.mjs fails the build on a long paragraph.
 //
+// Pictures are genuine or they are not there: a screenshot of the running app or demo with the date it
+// was taken, or a diagram drawn from the flow steps. A step a teammate built says so (`team`).
+// A phone screenshot (taller than wide) is shown whole, never cropped to its top strip.
+//
 // Order matters: featured projects lead the home page in this order, the rest follow.
 
 const PBL = 'https://github.com/TEJ-Fellowship/pbl/tree'
@@ -18,14 +22,15 @@ export const PROJECTS: Project[] = [
     slug: 'untangler',
     title: 'UnTangler',
     category: 'Web application',
-    badge: 'Production product, my current role',
+    badge: 'Production product',
     featured: true,
     summary:
       'A voice-first app that helps students with ADHD turn an overwhelming task into small steps, then puts those steps on their Google Calendar.',
-    period: 'Jul 2026 to present',
-    status: 'In production and in active development',
+    period: 'Jul to Nov 2026',
+    status: 'In production',
     role: 'Full-stack developer at Compass Decisions Science LLC',
     team: 'Two developers and a product owner, with Jira and pull request review',
+    commits: { mine: 160, total: 286, note: 'Non-merge commits, 17 July to 17 September 2026' },
     problem: [
       'UnTangler is for students with ADHD who are facing a task that feels too big to start.',
     ],
@@ -39,48 +44,51 @@ export const PROJECTS: Project[] = [
       'An installable web app (a PWA): a React and TypeScript front end, an Express API and a Supabase Postgres database.',
     ],
     flow: [
-      'The student says a task out loud and refines it by talking, with no restart.',
-      'Spoken dates and times are resolved in the student’s real timezone, and can be corrected by hand.',
-      'The steps sync to Google Calendar, Tasks and Classroom. Finishing a step is written back to the Calendar event.',
-      'An end-of-day check-in asks what got done. Reminders arrive as push notifications and in an in-app bell.',
-    ],
-    myPart: [
-      'The Gemini Live voice-to-schedule pipeline and the timezone-aware date handling.',
-      'Google Calendar, Tasks and Classroom sync, including the stuck and broken-connection cases.',
-      'The whole end-of-day check-in flow and its notifications.',
-      'Installable app behaviour on iOS and Android, an app-wide accessibility audit fixed to WCAG AA, and the CI workflow.',
+      {
+        icon: 'mic',
+        label: 'Say it',
+        text: 'The student says a task out loud and refines it by talking, with no restart.',
+      },
+      {
+        icon: 'calendarClock',
+        label: 'Pin the time',
+        text: 'Spoken dates and times are resolved in the student’s real timezone, and can be corrected by hand.',
+      },
+      {
+        icon: 'calendarSync',
+        label: 'Sync to Google',
+        text: 'The steps go to Google Calendar, Tasks and Classroom, and a finished step updates its Calendar event.',
+      },
+      {
+        icon: 'bellRing',
+        label: 'Check in',
+        text: 'At the end of the day the app asks what got done, and reminds the student on their phone.',
+      },
     ],
     teamPart:
-      'One other developer and a product owner, who writes the specs in plain language. Every change of mine is reviewed in a pull request before it merges.',
+      'The product owner wrote the specs in plain language. Every change of mine was reviewed in a pull request before it merged.',
     highlights: [
       {
-        label: 'Voice',
-        title: 'Speak a to-do, refine it by talking',
+        icon: 'mic',
+        label: 'Voice and dates',
+        title: 'Speak a to-do, land it on the right day',
         points: [
-          'Gemini Live: say a task and adjust it in conversation, with no restart',
-          'Short-lived, single-use, model-locked tokens issued by the backend',
-          'No WebSocket proxy: the backend is one Vercel serverless function',
-        ],
-      },
-      {
-        label: 'Dates',
-        title: 'Spoken times that land on the right day',
-        points: [
+          'The Gemini Live voice-to-schedule pipeline',
           'A timezone-aware converter from wall-clock time to UTC',
           'The student’s real timezone threaded through every date-resolution path',
-          'A resolved due date can be corrected by hand',
         ],
       },
       {
+        icon: 'calendarSync',
         label: 'Google',
         title: 'Calendar, Tasks and Classroom sync',
         points: [
           'Task completion written back to the real Calendar event',
           'Sync states that got stuck silently, fixed',
-          'An unreadable Google connection is recovered from, not a crash',
         ],
       },
       {
+        icon: 'bellRing',
         label: 'Check-ins',
         title: 'The end-of-day check-in',
         points: [
@@ -90,6 +98,7 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
+        icon: 'smartphone',
         label: 'PWA',
         title: 'Installable on iOS and Android',
         points: [
@@ -100,32 +109,23 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
+        icon: 'accessibility',
         label: 'Accessibility',
         title: 'An app-wide audit, fixed to WCAG AA',
         points: [
           'Very Major, Major and Minor findings resolved',
           'WCAG AA colour contrast, ARIA landmarks and touch-target sizes',
-          'aria-live and role=alert on async status text',
-          'Consistent focus and disabled states',
+          'aria-live and role=alert on async status text, consistent focus and disabled states',
         ],
       },
       {
-        label: 'Reliability',
-        title: 'Security and stability',
+        icon: 'shieldCheck',
+        label: 'Reliability and delivery',
+        title: 'Secure, stable, shipped through CI',
         points: [
-          'The Live token endpoint requires authentication',
-          'Voice sessions are guarded against re-entry',
-          'Supabase calls are wrapped in error handling',
-          'Flaky tests fixed: a time-dependent scheduling test and an extraction test that made real network calls',
-        ],
-      },
-      {
-        label: 'Delivery',
-        title: 'CI, deploys and migrations',
-        points: [
-          'Set up the CI workflow',
-          'Sped up deploys by installing frontend and backend dependencies in parallel',
-          'Fixed production build failures',
+          'The Live token endpoint requires authentication, and voice sessions are guarded against re-entry',
+          'Supabase calls wrapped in error handling. Flaky tests fixed: a time-dependent scheduling test and an extraction test that made real network calls',
+          'Set up the CI workflow, sped up deploys by installing frontend and backend dependencies in parallel, fixed production build failures',
           'Schema changes go through versioned Supabase migrations',
         ],
       },
@@ -133,7 +133,7 @@ export const PROJECTS: Project[] = [
     decisions: [
       {
         title: 'The browser talks to Gemini directly',
-        body: 'The backend hands the browser a token that is short-lived, single-use and locked to one model. There is no WebSocket proxy to run or pay for, and the real API key never leaves the server.',
+        body: 'The backend hands the browser a token that is short-lived, single-use and locked to one model. So the backend stays one Vercel serverless function, with no WebSocket proxy to run or pay for, and the real API key never leaves the server.',
       },
       {
         title: 'Reminder times live in the database',
@@ -145,53 +145,58 @@ export const PROJECTS: Project[] = [
       },
     ],
     outcome: [
-      'UnTangler is in production and I am still building it. Every feature above shipped through a reviewed pull request.',
+      'Every feature above shipped to production through a reviewed pull request.',
     ],
     figures: [
-      { value: '160 of 286', label: 'non-merge commits are mine' },
-      { value: '~190', label: 'pull requests merged' },
+      { value: '~190', label: 'pull requests merged', headline: true },
+      { value: '88 of 89', label: 'Jira tickets assigned to me are done', headline: true },
       { value: '19', label: 'database migrations' },
       { value: '77', label: 'test files' },
       { value: '2', label: 'CI workflows' },
-      { value: '88 of 89', label: 'Jira tickets assigned to me are done' },
     ],
-    figuresNote:
-      'From the project’s git history and Jira board on 17 September 2026, covering 17 July to 17 September. Both are private, so there is no public link to check them against.',
+    figuresNote: 'From the project’s git history and Jira board, 17 July to 17 September 2026.',
     practices: [
       {
+        icon: 'clipboardList',
         title: 'Specs become software',
-        body: 'I work from the product owner’s plain-language specs and break each epic into stories and subtasks. I am the reporter on 128 of the project’s 181 tickets.',
+        body: 'I worked from the product owner’s plain-language specs and broke each epic into stories and subtasks. I was the reporter on 128 of the project’s 181 tickets.',
       },
       {
+        icon: 'messageCircleQuestion',
         title: 'Ask before building',
-        body: 'On the weekly summary feature I posted my starting plan and asked for a decision first. When a ticket leaves out a priority or an estimate, I ask instead of guessing.',
+        body: 'On the weekly summary feature I posted my starting plan and asked for a decision first. When a ticket left out a priority or an estimate, I asked instead of guessing.',
       },
       {
+        icon: 'users',
         title: 'Two audiences, two registers',
-        body: 'Technical status goes to the engineers. A plain-language note closes the ticket for the product owner: what changed for the student, not which files.',
+        body: 'Technical status went to the engineers. A plain-language note closed the ticket for the product owner: what changed for the student, not which files.',
       },
       {
+        icon: 'flag',
         title: 'Own the gaps',
         body: 'On a push-reliability ticket I wrote that my first comment only covered half the spec, then reported the rest. I also flagged and fixed a gap my own cleanup could cause.',
       },
       {
+        icon: 'gitPullRequest',
         title: 'Small, reviewable changes',
-        body: 'One pull request holds one coherent change, on a branch off main, with a named reviewer.',
+        body: 'One pull request held one coherent change, on a branch off main, with a named reviewer.',
       },
     ],
     evidence: [
       {
         label: 'Employer and product',
         detail: 'Compass Decisions Science LLC and UnTangler are named with the company’s permission.',
+        icon: 'building',
       },
       {
         label: 'The numbers',
-        detail:
-          'The repository and the Jira board are private, so the figures cannot be linked. They were read on 17 September 2026.',
+        detail: 'The repository and the Jira board are private, so the figures cannot be linked.',
+        icon: 'lock',
       },
       {
         label: 'What is left out',
         detail: 'Colleague names, ticket numbers and internal quotes, on purpose.',
+        icon: 'eyeOff',
       },
     ],
     technologies: [
@@ -209,6 +214,13 @@ export const PROJECTS: Project[] = [
       'GitHub Actions',
       'Vitest',
     ],
+    image: {
+      src: '/images/projects/untangler.webp',
+      alt: 'The UnTangler home screen: a greeting and the date, a large microphone button labelled “Tap to talk” between Help and Type, a View my calendar card, an empty To plan list, and shortcuts to account settings, goals, refresh and next week.',
+      width: 703,
+      height: 1196,
+      caption: 'The home screen, captured on 7 December 2026.',
+    },
   },
   {
     slug: 'shopify-support-agent',
@@ -221,7 +233,8 @@ export const PROJECTS: Project[] = [
     period: 'Oct to Nov 2025',
     status: 'Completed. The code is public, there is no hosted demo',
     role: 'AI pipeline, tools and merchant dashboard',
-    team: 'Small fellowship team. 40 of the project’s 49 commits are mine',
+    team: 'Small fellowship team',
+    commits: { mine: 40, total: 49, note: 'In the project folder’s commit history' },
     problem: [
       'Shopify merchants ask the same questions again and again. The answers exist, spread across the help centre, the manual and the developer documentation.',
     ],
@@ -234,12 +247,36 @@ export const PROJECTS: Project[] = [
       'A chat assistant that answers from a knowledge base built out of Shopify’s documentation. It reads real store data through a Shopify app connection, and a dashboard shows how it is being used.',
     ],
     flow: [
-      'Shopify’s documentation is scraped, cut into chunks and stored as embeddings in Pinecone.',
-      'A question is classified by intent: fast rules first, the model only when the rules are unsure.',
-      'The knowledge base is searched by meaning (Pinecone) and by keyword (FlexSearch) in parallel, and the results are merged.',
-      'Gemini writes the answer from the passages that were found, using the conversation so far.',
-      'When the answer’s confidence is low, the matching tool is called before replying.',
-      'Embeddings and answers are cached, so a repeated or similar question comes back at once.',
+      {
+        icon: 'fileSearch',
+        label: 'Index the docs',
+        text: 'Shopify’s documentation is scraped, cut into chunks and stored as embeddings in Pinecone.',
+      },
+      {
+        icon: 'split',
+        label: 'Route the question',
+        text: 'A question is classified by intent: fast rules first, the model only when the rules are unsure.',
+      },
+      {
+        icon: 'search',
+        label: 'Search two ways',
+        text: 'The knowledge base is searched by meaning (Pinecone) and by keyword (FlexSearch) in parallel, and the results are merged.',
+      },
+      {
+        icon: 'bot',
+        label: 'Write the answer',
+        text: 'Gemini writes the answer from the passages that were found, using the conversation so far.',
+      },
+      {
+        icon: 'wrench',
+        label: 'Call a tool',
+        text: 'When the answer’s confidence is low, the matching tool is called before replying.',
+      },
+      {
+        icon: 'zap',
+        label: 'Cache',
+        text: 'Embeddings and answers are cached, so a repeated or similar question comes back at once.',
+      },
     ],
     myPart: [
       'Most of the AI side: scraping, chunking and embedding the knowledge base into Pinecone.',
@@ -252,11 +289,11 @@ export const PROJECTS: Project[] = [
     decisions: [
       {
         title: 'Search by meaning and by keyword together',
-        body: 'Product names and API terms need an exact keyword match, a loosely worded question needs a search by meaning. Both run at once and the results are merged.',
+        body: 'Product names and API terms need an exact keyword match, a loosely worded question needs a search by meaning.',
       },
       {
         title: 'Rules first, the model second',
-        body: 'The analysis put the model call that works out what a question is about at roughly 0.8 seconds. Clear cases now go through fast rules, and the model is called only when the rules are unsure.',
+        body: 'The analysis put the model call that works out what a question is about at roughly 0.8 seconds, so clear cases no longer wait for it.',
       },
       {
         title: 'Measure before optimising',
@@ -272,16 +309,19 @@ export const PROJECTS: Project[] = [
         label: 'Code',
         detail: 'The project folder on the branch that holds the finished work.',
         href: `${PBL}/latency/PBL4/ShopifyMerchantSupportAgent`,
+        icon: 'code',
       },
       {
         label: 'Latency analysis',
         detail: 'The step-by-step breakdown the timing figures come from.',
         href: 'https://github.com/TEJ-Fellowship/pbl/blob/latency/PBL4/ShopifyMerchantSupportAgent/docs/analysis/LATENCY_ANALYSIS_REPORT.md',
+        icon: 'gauge',
       },
       {
         label: 'Who did what',
         detail: 'The folder’s commit history: which commits are mine and which are my teammates’.',
         href: 'https://github.com/TEJ-Fellowship/pbl/commits/latency/PBL4/ShopifyMerchantSupportAgent',
+        icon: 'gitCommit',
       },
     ],
     technologies: [
@@ -318,12 +358,28 @@ export const PROJECTS: Project[] = [
       'Redis and Kafka run in Docker Compose. The storefront is a mobile-first React and Tailwind CSS interface, and the payment gateway is simulated.',
     ],
     flow: [
-      'Browsing: product pages are read from the replicas and cached in Redis.',
-      'Cart: each shopper’s cart is kept in Redis.',
-      'Checkout: stock is reserved in Redis in one atomic step, so two shoppers cannot take the same last item.',
-      'The order is written to the primary database and the payment is queued on Kafka. The shopper gets an answer straight away.',
-      'A payment worker processes the payment and updates the order. If the payment fails, the reserved stock is released.',
-      'The storefront checks the payment status and shows the result.',
+      {
+        icon: 'store',
+        label: 'Browse',
+        text: 'Product pages are read from the replicas and cached in Redis.',
+      },
+      { icon: 'shoppingCart', label: 'Cart', text: 'Each shopper’s cart is kept in Redis.' },
+      { icon: 'lock', label: 'Reserve stock', text: 'Checkout reserves the stock in Redis, in one atomic step.' },
+      {
+        icon: 'database',
+        label: 'Place the order',
+        text: 'The order is written to the primary database and the payment is queued on Kafka.',
+      },
+      {
+        icon: 'creditCard',
+        label: 'Pay in the background',
+        text: 'A payment worker processes the payment and updates the order. If the payment fails, the reserved stock is released.',
+      },
+      {
+        icon: 'circleCheck',
+        label: 'Show the result',
+        text: 'The storefront checks the payment status and shows the result.',
+      },
     ],
     myPart: [
       'The system design, including the plan for how it grows.',
@@ -356,16 +412,19 @@ export const PROJECTS: Project[] = [
         label: 'Code',
         detail: 'The project folder on the branch that holds my work.',
         href: `${PBL}/Eganesh/PBL5/6_E-commerce_Orders`,
+        icon: 'code',
       },
       {
         label: 'System design',
         detail: 'The design documents, from a first thousand daily users upward.',
         href: `${PBL}/Eganesh/PBL5/6_E-commerce_Orders/docs/07-system-design`,
+        icon: 'network',
       },
       {
         label: 'Load test scripts',
         detail: 'The k6 scripts and the limits they check.',
         href: `${PBL}/Eganesh/PBL5/6_E-commerce_Orders/k6`,
+        icon: 'gauge',
       },
     ],
     technologies: [
@@ -401,9 +460,30 @@ export const PROJECTS: Project[] = [
       'Take the payment methods people in Nepal already have',
     ],
     solution: [
-      'A storefront in English and Nepali with products, categories, a cart and checkout, and an admin area where the owner manages products, categories, orders and customers.',
-      'Checkout supports eSewa, Khalti and cash on delivery. An order moves through pending, paid, processing, shipped and delivered.',
-      'It has not launched: there is no public address yet, so no real orders or payments have gone through it. Weather forecasts for farmers are planned.',
+      'A Next.js storefront in English and Nepali, with an admin area for the owner. No real orders or payments have gone through it yet. Weather forecasts for farmers are planned.',
+    ],
+    flow: [
+      { icon: 'languages', label: 'Browse', text: 'Products and categories, in English or Nepali.' },
+      {
+        icon: 'creditCard',
+        label: 'Check out',
+        text: 'A cart and a checkout that takes eSewa, Khalti or cash on delivery.',
+      },
+      {
+        icon: 'shieldCheck',
+        label: 'Verify payment',
+        text: 'The server verifies a payment before the order is marked paid.',
+      },
+      {
+        icon: 'truck',
+        label: 'Track the order',
+        text: 'An order moves through pending, paid, processing, shipped and delivered.',
+      },
+      {
+        icon: 'layoutDashboard',
+        label: 'Manage the shop',
+        text: 'The owner manages products, categories, orders and customers.',
+      },
     ],
     myPart: ['I started this on my own and am building it end to end.'],
     decisions: [
@@ -416,18 +496,18 @@ export const PROJECTS: Project[] = [
         body: 'The order is created on the server first. When a payment comes back, the server checks its signature and the amount, asks the provider to confirm it, and refuses to mark an order paid twice.',
       },
     ],
-    outcome: [
-      'The storefront, admin area and payment code are in the public repository. It is still in progress and has not launched.',
-    ],
+    outcome: ['The storefront, admin area and payment code are in the public repository.'],
     evidence: [
       {
         label: 'Code',
         detail: 'The whole project, including the payment routes and both languages.',
         href: 'https://github.com/ganesh-786/TrihutBaba',
+        icon: 'code',
       },
       {
         label: 'Not live',
         detail: 'There is no public address yet, so there is nothing to click through.',
+        icon: 'circleSlash',
       },
     ],
     technologies: [
@@ -452,9 +532,9 @@ export const PROJECTS: Project[] = [
     period: 'Sep 2025',
     status: 'Front end online. The chat backend is no longer running',
     role: 'Chat system, UI and UX design',
-    problem: [
-      'Real-time chat that handles both text and voice messages, wrapped in an interface that feels premium.',
-    ],
+    commits: { mine: 11, total: 11, note: 'In my repository, 18 to 21 September 2025' },
+    problem: ['Build real-time chat that handles text and voice messages.'],
+    needs: ['Deliver messages live', 'Record and store voice notes', 'An interface that feels premium'],
     solution: [
       'WebSocket chat with friend requests, live messaging, recorded voice notes, and editing or deleting your own messages.',
       'A React front end talks to an Express and MongoDB backend, and messages travel over Socket.IO. Voice recordings are stored on Microsoft Azure.',
@@ -464,21 +544,20 @@ export const PROJECTS: Project[] = [
       'I designed the UI and UX.',
       'Video calling was planned as a next step and put on hold.',
     ],
-    outcome: [
-      'The front end of the demo is still online. Its backend is no longer deployed, so signing up and chatting do not work there today. The code for both is public.',
-    ],
+    outcome: ['The front end of the demo is still online, and the code for both halves is public.'],
     evidence: [
       {
         label: 'Live demo',
         detail:
           'The front end only. Signing up needs the backend, which is no longer deployed, so you can look at the pages but not chat.',
         href: 'https://shambad-d-5y84.vercel.app/',
+        icon: 'globe',
       },
       {
         label: 'Code',
-        detail:
-          'My repository, with the front end and the backend. Its 11 commits, from 18 to 21 September 2025, are mine.',
+        detail: 'My repository, with the front end and the backend.',
         href: 'https://github.com/ganesh-786/Shambaad',
+        icon: 'code',
       },
     ],
     technologies: ['React', 'Node.js', 'Express', 'Socket.IO', 'MongoDB', 'Azure Blob Storage'],
@@ -503,6 +582,7 @@ export const PROJECTS: Project[] = [
     status: 'Live demo online',
     role: 'Everything, end to end',
     team: 'Solo',
+    commits: { mine: 12, total: 12, note: 'In my own repository, 11 to 14 August 2025' },
     problem: ['Make learning more engaging for students in grades 8 and 9.'],
     solution: [
       'Quizzes in mathematics, science, English and social studies, typing games and hangman, with progress tracking and an AI helper built on Gemini.',
@@ -518,17 +598,19 @@ export const PROJECTS: Project[] = [
         label: 'Live demo',
         detail: 'The running application.',
         href: 'https://gyaan-tapari.vercel.app/',
+        icon: 'globe',
       },
       {
         label: 'Code',
         detail: 'The project folder in the fellowship repository.',
         href: `${PBL}/main/PBL3/Gyaan_Tapari`,
+        icon: 'code',
       },
       {
         label: 'Who built it',
-        detail:
-          'The commit history in my own repository. All 12 commits are mine, from 11 to 14 August 2025.',
+        detail: 'The commit history in my own repository.',
         href: 'https://github.com/ganesh-786/GyaanTapari/commits/main',
+        icon: 'gitCommit',
       },
     ],
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Gemini API'],
@@ -552,7 +634,8 @@ export const PROJECTS: Project[] = [
     period: 'Aug to Sep 2025',
     status: 'Front end online. Its backend is no longer running',
     role: 'Sign-in, roles and permissions, and most of the code',
-    team: 'Small fellowship team. 18 of the project’s 21 commits are mine',
+    team: 'Small fellowship team',
+    commits: { mine: 18, total: 21, note: 'In the project folder’s commit history' },
     problem: ['Give teachers a place to publish lessons and students a place to learn from them.'],
     needs: [
       'Let an educator create and manage courses',
@@ -560,7 +643,7 @@ export const PROJECTS: Project[] = [
       'Stop either one from doing the other’s job',
     ],
     solution: [
-      'A learning platform with role-based sign-in. Educators post text lessons and video links, and students enrol and learn from them. An AI guide built on Gemini answers questions.',
+      'Role-based sign-in, text lessons and video links from educators, enrolment for students, and an AI guide built on Gemini that answers questions.',
     ],
     myPart: [
       'Role-based authentication and authorization for students and educators, my core responsibility.',
@@ -575,8 +658,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     outcome: [
-      'The front end of the demo is still online and shows the separate registration for students and educators.',
-      'Its backend is no longer deployed, so creating an account does not work there today. The code for both is public.',
+      'The demo’s front end shows the separate registration for students and educators, and the code for both halves is public.',
     ],
     evidence: [
       {
@@ -584,16 +666,19 @@ export const PROJECTS: Project[] = [
         detail:
           'The front end only. Signing in needs the backend, which is no longer deployed, so you can look at the pages but not create an account.',
         href: 'https://gyaan-sathi-psrf.vercel.app/',
+        icon: 'globe',
       },
       {
         label: 'Code',
         detail: 'The project folder, with the backend and the front end.',
         href: `${PBL}/main/PBL2/GyanSathi`,
+        icon: 'code',
       },
       {
         label: 'Who did what',
         detail: 'The commit history of that folder.',
         href: 'https://github.com/TEJ-Fellowship/pbl/commits/main/PBL2/GyanSathi',
+        icon: 'gitCommit',
       },
     ],
     technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'JSON Web Tokens', 'Gemini API'],
@@ -635,11 +720,13 @@ export const PROJECTS: Project[] = [
         label: 'Live demo',
         detail: 'The running application.',
         href: 'https://focus-flow-tan.vercel.app/',
+        icon: 'globe',
       },
       {
         label: 'Code',
         detail: 'The project folder.',
         href: `${PBL}/main/PBL1/FocusFlow-Project/frontend/focusflow`,
+        icon: 'code',
       },
     ],
     technologies: ['React', 'Vite', 'Gemini API'],
@@ -667,21 +754,45 @@ export const PROJECTS: Project[] = [
     problem: [
       'In Nepal, people and businesses can wait more than a week for a document to be verified by hand, which holds up things like opening a bank account.',
     ],
-    needs: [
-      'Read the Nepali and English text on the card',
-      'Compare it with what the person entered',
-      'Compare the face on the card with their photo',
-    ],
     solution: [
-      'A Django web application. A person fills in a form and uploads their citizenship card, ID card and a passport-sized photo, and three checks together decide whether the identity is verified.',
+      'A Django web application that checks a submitted identity three ways: the face, the type of document and the text on it.',
     ],
     flow: [
-      'The person fills in the form and uploads the citizenship card, the ID card and a photo.',
-      'The faces on the documents are compared with the photo.',
-      'A ResNet-50 classifier checks that each upload really is a citizenship card or an ID card.',
-      'A fine-tuned TrOCR model reads the Nepali text from the citizenship card and the English text from the ID card.',
-      'The text that was read is compared with what the person typed.',
-      'The three results together decide whether the identity is verified.',
+      {
+        icon: 'upload',
+        label: 'Fill in and upload',
+        text: 'The person fills in the form and uploads the citizenship card, the ID card and a passport-sized photo.',
+      },
+      {
+        icon: 'scanFace',
+        label: 'Match the face',
+        text: 'The faces on the documents are compared with the photo.',
+        team: true,
+      },
+      {
+        icon: 'fileCheck',
+        label: 'Check the document',
+        text: 'A ResNet-50 classifier checks that each upload really is a citizenship card or an ID card.',
+        team: true,
+      },
+      {
+        icon: 'scanText',
+        label: 'Read the text',
+        text: 'A fine-tuned TrOCR model reads the Nepali text from the citizenship card and the English text from the ID card.',
+        team: true,
+      },
+      {
+        icon: 'compare',
+        label: 'Compare',
+        text: 'The text that was read is compared with what the person typed.',
+        team: true,
+      },
+      {
+        icon: 'badgeCheck',
+        label: 'Decide',
+        text: 'The three results together decide whether the identity is verified.',
+        team: true,
+      },
     ],
     myPart: [
       'The web interface in HTML, CSS, JavaScript and Bootstrap: the landing page and the verification page with its forms and upload step.',
@@ -697,12 +808,14 @@ export const PROJECTS: Project[] = [
         label: 'Project report',
         detail: 'The full report submitted to the university, with the method and the results.',
         href: 'https://github.com/aachaltiwari/Document-Verification/blob/master/Major_Project.pdf',
+        icon: 'fileText',
       },
       {
         label: 'Code',
         detail:
           'The repository lives under a teammate’s GitHub account. My commits there are the front-end ones.',
         href: 'https://github.com/aachaltiwari/Document-Verification',
+        icon: 'code',
       },
     ],
     technologies: ['Python', 'Django', 'TrOCR', 'ResNet-50', 'OpenCV', 'Bootstrap', 'JavaScript'],
@@ -714,6 +827,8 @@ export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured)
 export const OTHER_PROJECTS = PROJECTS.filter((project) => !project.featured)
 
 export const projectPath = (slug: string) => `/projects/${slug}`
+
+export const isPortrait = (image: ProjectImage) => image.height > image.width
 
 export function getProject(slug: string) {
   return PROJECTS.find((project) => project.slug === slug)
