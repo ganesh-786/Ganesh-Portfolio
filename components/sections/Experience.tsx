@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Icon } from '@/components/ui/Icon'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SectionWrapper } from '@/components/ui/SectionWrapper'
@@ -16,7 +16,7 @@ function need(slug: string): Project {
   return project
 }
 
-// The current role, shown with its proof instead of described: what I built, as icons and labels
+// A role with a product to show, shown with its proof instead of described: what I built, as icons and labels
 // taken from the case study's own sections, and the two figures the case study leads with.
 function Showcase({ project }: { project: Project }) {
   const headline = project.figures?.filter((figure) => figure.headline) ?? []
@@ -160,6 +160,23 @@ export function Experience() {
                 ))}
               </ul>
 
+              {job.proof && (
+                <a
+                  href={job.proof.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-5 flex min-h-11 items-start gap-3 border border-rule bg-raised px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40"
+                >
+                  <Icon name="gitPullRequest" size={18} className="mt-0.5 shrink-0 text-accent" />
+                  <span className="flex-1">{job.proof.label}</span>
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                  <span className="sr-only"> (opens GitHub in a new tab)</span>
+                </a>
+              )}
               {job.showcase && <Showcase project={need(job.showcase)} />}
               {job.projects && <ProjectRows projects={job.projects.map(need)} />}
             </div>

@@ -95,10 +95,10 @@ const jsonLd = {
   '@type': 'Person',
   name: 'Ganesh Chaudhary',
   alternateName: 'Ganesh Tharu',
-  jobTitle: 'Full Stack Developer',
+  jobTitle: 'Software AI Engineer',
   worksFor: {
     '@type': 'Organization',
-    name: 'Compass Decisions Science LLC',
+    name: 'Looma Education',
   },
   url: 'https://ganeshtharu.com.np',
   sameAs: [
