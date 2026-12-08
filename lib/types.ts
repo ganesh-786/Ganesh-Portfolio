@@ -125,6 +125,9 @@ export interface ExperienceItem {
   // projects built in that role.
   showcase?: string
   projects?: string[]
+  // A public link a reader can open to check the role's work, such as pull requests in a public
+  // repository, with a label that states what it shows.
+  proof?: { label: string; href: string }
 }
 
 export interface EducationItem {

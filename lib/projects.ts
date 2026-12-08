@@ -22,12 +22,12 @@ export const PROJECTS: Project[] = [
     slug: 'untangler',
     title: 'UnTangler',
     category: 'Web application',
-    badge: 'Production product, my current role',
+    badge: 'Production product',
     featured: true,
     summary:
       'A voice-first app that helps students with ADHD turn an overwhelming task into small steps, then puts those steps on their Google Calendar.',
-    period: 'Jul 2026 to present',
-    status: 'In production and in active development',
+    period: 'Jul to Nov 2026',
+    status: 'In production',
     role: 'Full-stack developer at Compass Decisions Science LLC',
     team: 'Two developers and a product owner, with Jira and pull request review',
     commits: { mine: 160, total: 286, note: 'Non-merge commits, 17 July to 17 September 2026' },
@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     teamPart:
-      'The product owner writes the specs in plain language. Every change of mine is reviewed in a pull request before it merges.',
+      'The product owner wrote the specs in plain language. Every change of mine was reviewed in a pull request before it merged.',
     highlights: [
       {
         icon: 'mic',
@@ -145,7 +145,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     outcome: [
-      'Every feature above shipped to production through a reviewed pull request. I am still building it.',
+      'Every feature above shipped to production through a reviewed pull request.',
     ],
     figures: [
       { value: '~190', label: 'pull requests merged', headline: true },
@@ -159,17 +159,17 @@ export const PROJECTS: Project[] = [
       {
         icon: 'clipboardList',
         title: 'Specs become software',
-        body: 'I work from the product owner’s plain-language specs and break each epic into stories and subtasks. I am the reporter on 128 of the project’s 181 tickets.',
+        body: 'I worked from the product owner’s plain-language specs and broke each epic into stories and subtasks. I was the reporter on 128 of the project’s 181 tickets.',
       },
       {
         icon: 'messageCircleQuestion',
         title: 'Ask before building',
-        body: 'On the weekly summary feature I posted my starting plan and asked for a decision first. When a ticket leaves out a priority or an estimate, I ask instead of guessing.',
+        body: 'On the weekly summary feature I posted my starting plan and asked for a decision first. When a ticket left out a priority or an estimate, I asked instead of guessing.',
       },
       {
         icon: 'users',
         title: 'Two audiences, two registers',
-        body: 'Technical status goes to the engineers. A plain-language note closes the ticket for the product owner: what changed for the student, not which files.',
+        body: 'Technical status went to the engineers. A plain-language note closed the ticket for the product owner: what changed for the student, not which files.',
       },
       {
         icon: 'flag',
@@ -179,7 +179,7 @@ export const PROJECTS: Project[] = [
       {
         icon: 'gitPullRequest',
         title: 'Small, reviewable changes',
-        body: 'One pull request holds one coherent change, on a branch off main, with a named reviewer.',
+        body: 'One pull request held one coherent change, on a branch off main, with a named reviewer.',
       },
     ],
     evidence: [

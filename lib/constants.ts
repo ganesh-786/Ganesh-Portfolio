@@ -66,18 +66,18 @@ export const HERO_DATA = {
     label: "View Resume",
     href: "/Ganesh_Chaudhary_Resume2026Oct.pdf",
   } as { label: string; href: string } | null,
-  // The facts a client or recruiter checks first. Two of them are links to the proof: the product
-  // I am building now, and the certificate's own verification page. The freelance hours and the
+  // The facts a client or recruiter checks first. Two of them are links to the proof: the
+  // production app I shipped, and the certificate's own verification page. The freelance hours and the
   // reply time sit beside the contact form, where the decision to write is made.
   facts: [
     {
       icon: "briefcase",
       label: "Role",
-      value: "Full-Stack Developer, Compass Decisions Science LLC",
+      value: "Software AI Engineer, Looma Education",
     },
     {
       icon: "appWindow",
-      label: "Building",
+      label: "Shipped",
       value: "UnTangler, a production app for students with ADHD",
       href: "/projects/untangler",
     },
@@ -258,15 +258,36 @@ export const SERVICES_DATA = {
 };
 
 // Short on purpose: one fact per line, the way the resume states them. A role with public proof
-// shows it instead of describing it: the current role shows what I built in UnTangler and its
-// numbers, the fellowship shows the projects built in it. Both come from lib/projects.ts.
+// shows it instead of describing it: Looma links my pull requests in the team's public repository,
+// Compass shows what I built in UnTangler and its numbers, the fellowship shows the projects built
+// in it. The last two come from lib/projects.ts.
+//
+// Looma: the title is the owner's own (2026-12-08), the start month is from the owner's GitHub
+// profile README. Each line is one of my merged pull requests in ganesh-786/loomaai (#9 to #14 the
+// ingestion, #22 the scoring, #25 the demo). The caption cleaning, the Qdrant storage and search and
+// the first evaluation harness are a teammate's, so they are not claimed here.
 export const EXPERIENCE_DATA: ExperienceItem[] = [
+  {
+    role: "Software AI Engineer",
+    company: "Looma Education",
+    period: "Oct 2026 – Present",
+    bullets: [
+      "Building offline semantic search for Looma's education device for schools in Nepal.",
+      "Built the ingestion: textbook PDFs read page by page, cleaned, chunked and embedded with the video captions, so every result points to its page.",
+      "Added rank metrics and Looma's current title search as a baseline to the evaluation, to choose an embedding model on evidence.",
+      "Made the search demo one ranked list of textbook pages and videos, each showing the passage that matched.",
+    ],
+    proof: {
+      label: "9 of the 17 merged pull requests in the team's public repository are mine (8 December 2026)",
+      href: "https://github.com/ganesh-786/loomaai/pulls?q=is%3Apr+author%3Aganesh-786",
+    },
+  },
   {
     role: "Full-Stack Developer",
     company: "Compass Decisions Science LLC",
-    period: "Jul 2026 – Present",
+    period: "Jul 2026 – Nov 2026",
     bullets: [
-      "Building UnTangler, a production voice-first PWA for students with ADHD.",
+      "Built UnTangler, a production voice-first PWA for students with ADHD.",
       "Two developers and a product owner, Jira, every change reviewed in a pull request.",
     ],
     showcase: "untangler",

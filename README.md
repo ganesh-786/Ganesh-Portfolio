@@ -30,9 +30,10 @@ a call, price model, hours and updates).
 
 Every project shows a picture first: a screenshot of the running app or demo, or a diagram
 of how it works drawn from the steps in `lib/projects.ts`. A phone screenshot is shown
-whole, beside those steps, never cropped. A step that teammates built has a dashed outline. Where the commit count has a source, a bar shows my share of it. The
-current role in Experience shows what I built and its figures, taken from the case
-study, and the fellowship lists the projects built in it.
+whole, beside those steps, never cropped. A step that teammates built has a dashed outline. Where the commit count has a source, a bar shows my share of it. In
+Experience, the Looma role links my pull requests in the team's public repository, the
+Compass role shows what I built in UnTangler and its figures, taken from the case study,
+and the fellowship lists the projects built in it.
 
 Every project has its own case study at `/projects/<name>`, and `/projects` lists them
 all. Each case study has the same parts in the same order: the problem, what was built,
